@@ -8,10 +8,18 @@ set -euo pipefail
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 ZSH_CUSTOM="${ZSH_CUSTOM:-$HOME/.oh-my-zsh/custom}"
 
-# Fedora packages the dotfiles rely on (dnf skips ones already installed).
-sudo dnf install -y \
+# Kubuntu packages the dotfiles rely on (apt skips ones already installed).
+# Native apt/.deb only -- no snaps.
+sudo apt-get update
+sudo apt-get install -y \
   stow git curl zsh gnupg2 pinentry-qt \
   neovim ripgrep fd-find fzf zoxide wl-clipboard gcc make
+
+# Debian/Ubuntu ship fd as `fdfind`; expose it as `fd` on PATH.
+mkdir -p "$HOME/.local/bin"
+if command -v fdfind >/dev/null && ! command -v fd >/dev/null; then
+  ln -s "$(command -v fdfind)" "$HOME/.local/bin/fd"
+fi
 
 clone_if_missing() {
   local url="$1" dst="$2"
@@ -71,7 +79,7 @@ cat <<'EOF'
 
 Done. This does NOT install (grab these separately if missing):
   - nvm, pyenv, bun, pnpm, deno, rustup, docker
-  - ghostty, lazygit, tree-sitter-cli, VS Code (not in Fedora's default repos)
+  - ghostty, lazygit, tree-sitter-cli, VS Code (use Microsoft's apt repo/.deb, not the snap)
   - a Nerd Font (JetBrains Mono Nerd Font) — set it as your terminal's font
 
 Start a new shell to pick everything up: exec zsh

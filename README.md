@@ -4,8 +4,11 @@ My configuration files that keep me from flipping a table after logging in.
 
 ## Setup
 
+Targets Kubuntu 26.04. Everything comes from apt or upstream installers; snaps are not used
+(`sudo apt purge snapd` if it's still around).
+
 ```
-sudo pacman -S git yay   # install.sh yay-installs stow and the rest
+sudo apt install git   # install.sh apt-installs stow and the rest
 git clone https://github.com/andwati/dotfiles ~/dev/dotfiles
 ~/dev/dotfiles/install.sh
 ```
